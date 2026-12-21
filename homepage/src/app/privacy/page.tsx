@@ -127,10 +127,116 @@ export default function PrivacyPage() {
               </ul>
             </div>
 
-            {/* 6. 이용자 권리 */}
+            {/* 6. 행태정보 */}
             <div>
               <h2 className="text-lg font-bold mb-3" style={{ color: "var(--color-primary)" }}>
-                6. 이용자의 권리·의무 및 행사 방법
+                6. 행태정보의 수집·이용·제공 및 거부
+              </h2>
+              <p className="mb-3">
+                회사는 웹사이트 이용 통계 분석, 서비스 개선 및 광고 성과 측정을 위해 쿠키 등을 통해 행태정보를 자동으로 수집합니다.
+                개인을 직접 식별하는 정보(성명·연락처 등)는 이 방식으로 수집하지 않습니다.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full border border-[var(--color-border)] rounded-lg text-sm overflow-hidden">
+                  <thead>
+                    <tr className="bg-[var(--color-bg)]">
+                      <th className="px-4 py-3 text-left font-semibold border-b border-[var(--color-border)]" style={{ color: "var(--color-primary)" }}>구분</th>
+                      <th className="px-4 py-3 text-left font-semibold border-b border-[var(--color-border)]" style={{ color: "var(--color-primary)" }}>내용</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">수집 도구</td>
+                      <td className="px-4 py-3">Google 애널리틱스, Google 태그 관리자, Meta 픽셀</td>
+                    </tr>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">수집 항목</td>
+                      <td className="px-4 py-3">방문 페이지, 접속 일시, 체류 시간, 유입 경로, 기기·운영체제·브라우저 정보, 쿠키 식별자, 대략적 접속 지역(IP 기반)</td>
+                    </tr>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">수집 방법</td>
+                      <td className="px-4 py-3">웹사이트 방문 시 쿠키·스크립트를 통한 자동 수집</td>
+                    </tr>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">이용 목적</td>
+                      <td className="px-4 py-3">방문 통계 분석, 웹사이트 개선, 상담 신청·광고 성과 측정</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-medium">보유 기간</td>
+                      <td className="px-4 py-3">
+                        Google 애널리틱스: 수집일로부터 최대 14개월(데이터 보존 설정 기준) 후 자동 삭제
+                        <br />
+                        Meta 픽셀: 쿠키 유효기간 90일, 수집된 정보는 Meta의 데이터 보존 정책에 따름
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 className="text-lg font-bold mt-4 mb-3" style={{ color: "var(--color-primary)" }}>
+                행태정보의 국외 이전
+              </h3>
+              <div className="overflow-x-auto">
+                <table className="w-full border border-[var(--color-border)] rounded-lg text-sm overflow-hidden">
+                  <thead>
+                    <tr className="bg-[var(--color-bg)]">
+                      <th className="px-4 py-3 text-left font-semibold border-b border-[var(--color-border)]" style={{ color: "var(--color-primary)" }}>구분</th>
+                      <th className="px-4 py-3 text-left font-semibold border-b border-[var(--color-border)]" style={{ color: "var(--color-primary)" }}>내용</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">이전받는 자</td>
+                      <td className="px-4 py-3">Google LLC, Meta Platforms, Inc.</td>
+                    </tr>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">이전 국가</td>
+                      <td className="px-4 py-3">미국</td>
+                    </tr>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">이전 항목</td>
+                      <td className="px-4 py-3">위 행태정보</td>
+                    </tr>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">이전 시기·방법</td>
+                      <td className="px-4 py-3">웹사이트 방문 시 네트워크를 통해 전송</td>
+                    </tr>
+                    <tr className="border-b border-[var(--color-border)]">
+                      <td className="px-4 py-3 font-medium">이용 목적</td>
+                      <td className="px-4 py-3">웹사이트 이용 통계 분석 및 광고 성과 측정</td>
+                    </tr>
+                    <tr>
+                      <td className="px-4 py-3 font-medium">보유 기간</td>
+                      <td className="px-4 py-3">위와 같음</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 className="text-lg font-bold mt-4 mb-3" style={{ color: "var(--color-primary)" }}>
+                거부 방법
+              </h3>
+              <ul className="list-disc list-inside space-y-1.5">
+                <li>브라우저 설정에서 쿠키 저장을 거부하거나 삭제할 수 있습니다(예: Chrome 설정 &gt; 개인정보 및 보안 &gt; 서드 파티 쿠키, Edge 설정 &gt; 쿠키 및 사이트 권한).</li>
+                <li>
+                  <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: "var(--color-accent)" }}>
+                    Google 애널리틱스 차단 브라우저 부가기능
+                  </a>을 설치해 수집을 거부할 수 있습니다.
+                </li>
+                <li>
+                  Meta 계정 센터의{" "}
+                  <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener noreferrer" className="hover:underline" style={{ color: "var(--color-accent)" }}>
+                    광고 기본 설정
+                  </a>에서 웹사이트 활동 기반 광고를 거부할 수 있습니다.
+                </li>
+                <li>쿠키 저장을 거부해도 상담 신청 등 홈페이지 이용에는 제한이 없습니다.</li>
+              </ul>
+            </div>
+
+            {/* 7. 이용자 권리 */}
+            <div>
+              <h2 className="text-lg font-bold mb-3" style={{ color: "var(--color-primary)" }}>
+                7. 이용자의 권리·의무 및 행사 방법
               </h2>
               <p className="mb-3">이용자는 언제든지 아래 권리를 행사할 수 있습니다.</p>
               <ul className="list-disc list-inside space-y-1.5">
@@ -144,10 +250,10 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            {/* 7. 관리 책임자 */}
+            {/* 8. 관리 책임자 */}
             <div className="rounded-xl border-2 p-6" style={{ borderColor: "var(--color-accent)", background: "var(--color-accent-light)" }}>
               <h2 className="text-lg font-bold mb-4" style={{ color: "var(--color-primary)" }}>
-                7. 개인정보 관리 책임자
+                8. 개인정보 관리 책임자
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -177,9 +283,10 @@ export default function PrivacyPage() {
               </p>
             </div>
 
-            {/* 시행일 */}
+            {/* 공고일자 및 시행일자 */}
             <div className="text-xs pt-4 border-t border-[var(--color-border)]" style={{ color: "var(--color-gray-600)" }}>
-              <p>시행일: 2026년 1월 1일</p>
+              <p>공고일자: 2026년 12월 21일</p>
+              <p className="mt-1">시행일자: 2026년 12월 21일</p>
               <p className="mt-1">본 방침은 법령 변경 또는 회사 정책 변경 시 사전 공지 후 개정됩니다.</p>
             </div>
 
