@@ -103,12 +103,6 @@ type Web3FormsResponse = {
   success?: boolean;
 };
 
-type InquiryApiResponse = {
-  success?: boolean;
-  emailSent?: boolean;
-  error?: string;
-};
-
 type InquiryAttribution = {
   sourcePage: string;
   landingPage: string;
@@ -181,15 +175,23 @@ function getInquiryAttribution(sourcePage: string): InquiryAttribution {
   };
 }
 
-function toServiceScopeCodes(scope: string[]): string[] {
-  const codes: string[] = [];
-  if (scope.some((item) => item.includes("성능점검"))) codes.push("inspection");
-  if (scope.some((item) => item.includes("유지보수"))) codes.push("maintenance");
-  if (scope.some((item) => item.includes("관리자"))) codes.push("manager");
-  return codes;
+function getInquiryEmailAttribution() {
+  const { sourcePage, landingPage, referrer, firstVisitAt, utm } = getInquiryAttribution("/contact");
+  const utmValues = Object.entries(utm)
+    .filter(([, value]) => value.trim())
+    .map(([key, value]) => `utm_${key}=${value}`)
+    .join(" · ");
+
+  return {
+    "유입페이지": sourcePage || "없음",
+    "랜딩페이지": landingPage || "없음",
+    "유입경로": referrer || "없음",
+    "첫방문": firstVisitAt || "없음",
+    "UTM": utmValues || undefined,
+  };
 }
 
-async function sendDetailFormEmailFallback(form: DetailForm): Promise<boolean> {
+async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
   const selectedEquipment = form.equipment.length > 0 ? form.equipment.join(", ") : "미선택";
   const areaLabel = form.buildingArea
     ? `${form.buildingArea}㎡ (${getAreaInfo(form.buildingArea)?.range ?? "확인 필요"})`
@@ -209,6 +211,7 @@ async function sendDetailFormEmailFallback(form: DetailForm): Promise<boolean> {
     "점검 대상 설비": selectedEquipment,
     "선택 설비 수": `${form.equipment.length}개`,
     "문의 내용": form.message || "없음",
+    ...getInquiryEmailAttribution(),
   };
 
   try {
@@ -224,7 +227,7 @@ async function sendDetailFormEmailFallback(form: DetailForm): Promise<boolean> {
   }
 }
 
-async function sendBasicFormEmailFallback(form: BasicForm): Promise<boolean> {
+async function sendBasicFormEmail(form: BasicForm): Promise<boolean> {
   const areaLabel = form.buildingArea
     ? `${form.buildingArea}㎡ (${getAreaInfo(form.buildingArea)?.range ?? "확인 필요"})`
     : "미입력";
@@ -240,6 +243,7 @@ async function sendBasicFormEmailFallback(form: BasicForm): Promise<boolean> {
     "건물 소재지": form.buildingAddress || "미입력",
     "건물 연면적": areaLabel,
     "문의 내용": form.message || "없음",
+    ...getInquiryEmailAttribution(),
   };
 
   try {
@@ -341,31 +345,11 @@ function BasicContactForm() {
         return;
       }
 
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          inquiryType: "consultation",
-          customerName: form.name,
-          customerPhone: form.phone,
-          customerEmail: form.email,
-          buildingName: form.company,
-          buildingAddress: form.buildingAddress,
-          buildingAreaM2: form.buildingArea,
-          message: form.message,
-          ...getInquiryAttribution("/contact"),
-        }),
-      });
-      const data = (await response.json()) as InquiryApiResponse;
-
-      if (response.ok && data.success) {
-        if (data.emailSent !== true) {
-          await sendBasicFormEmailFallback(form);
-        }
+      if (await sendBasicFormEmail(form)) {
         localStorage.setItem(RATE_LIMIT_BASIC, Date.now().toString());
         setSubmitted(true);
       } else {
-        setError(data.error || "접수에 실패했습니다. 잠시 후 다시 시도하시거나 02-3444-3570으로 연락해 주세요.");
+        setError("접수에 실패했습니다. 잠시 후 다시 시도하시거나 02-3444-3570으로 연락해 주세요.");
       }
     } catch {
       setError("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
@@ -597,33 +581,11 @@ function DetailContactForm() {
         return;
       }
 
-      const response = await fetch("/api/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          inquiryType: "quote_direct",
-          customerName: form.name,
-          customerPhone: form.phone,
-          customerEmail: form.email,
-          buildingName: form.buildingName,
-          buildingAddress: form.buildingAddress,
-          buildingAreaM2: form.buildingArea,
-          serviceScope: toServiceScopeCodes(form.serviceScope),
-          equipmentList: form.equipment,
-          message: form.message,
-          ...getInquiryAttribution("/contact"),
-        }),
-      });
-      const data = (await response.json()) as InquiryApiResponse;
-
-      if (response.ok && data.success) {
-        if (data.emailSent !== true) {
-          await sendDetailFormEmailFallback(form);
-        }
+      if (await sendDetailFormEmail(form)) {
         localStorage.setItem(RATE_LIMIT_DETAIL, Date.now().toString());
         setSubmitted(true);
       } else {
-        setError(data.error || "접수에 실패했습니다. 잠시 후 다시 시도하시거나 02-3444-3570으로 연락해 주세요.");
+        setError("접수에 실패했습니다. 잠시 후 다시 시도하시거나 02-3444-3570으로 연락해 주세요.");
       }
     } catch {
       setError("네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
