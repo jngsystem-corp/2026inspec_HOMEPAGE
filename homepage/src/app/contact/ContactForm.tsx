@@ -191,6 +191,11 @@ function getInquiryEmailAttribution() {
   };
 }
 
+// 검토용 임시 주소(*.pages.dev)에서 보낸 문의는 메일 제목으로 구분한다.
+function getReviewTag(): string {
+  return window.location.hostname.endsWith(".pages.dev") ? "[검토용 테스트] " : "";
+}
+
 async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
   const selectedEquipment = form.equipment.length > 0 ? form.equipment.join(", ") : "미선택";
   const areaLabel = form.buildingArea
@@ -198,7 +203,7 @@ async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
     : "미입력";
 
   const payload = {
-    subject: `[견적서신청] ${form.buildingName || form.name} — 정보통신설비 성능점검`,
+    subject: `${getReviewTag()}[견적서신청] ${form.buildingName || form.name} — 정보통신설비 성능점검`,
     from_name: "정보통신설비점검문의 (inspec.jngsystem.co.kr)",
     "신청유형": "견적서 바로 신청",
     name: form.name,
@@ -233,7 +238,7 @@ async function sendBasicFormEmail(form: BasicForm): Promise<boolean> {
     : "미입력";
 
   const payload = {
-    subject: `[상담신청] ${form.company} — 정보통신설비 성능점검`,
+    subject: `${getReviewTag()}[상담신청] ${form.company} — 정보통신설비 성능점검`,
     from_name: "정보통신설비점검문의 (inspec.jngsystem.co.kr)",
     "신청유형": "상담신청",
     name: form.name,

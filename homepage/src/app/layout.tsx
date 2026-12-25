@@ -67,6 +67,10 @@ export const metadata: Metadata = {
   },
 };
 
+// Cloudflare Pages 미리보기(검토용 임시 주소) 빌드에서는 방문 통계(GTM)를 넣지 않는다. 운영(main) 빌드 결과는 그대로다.
+const isPreviewBuild =
+  !!process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -85,7 +89,7 @@ export default function RootLayout({
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <Script
+      {!isPreviewBuild && <Script
         id="gtm-script"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
@@ -95,16 +99,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-5SZ94ZMW');`,
         }}
-      />
+      />}
       <body className="min-h-full flex flex-col antialiased">
-        <noscript>
+        {!isPreviewBuild && <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-5SZ94ZMW"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
-        </noscript>
+        </noscript>}
         {children}
       </body>
     </html>
