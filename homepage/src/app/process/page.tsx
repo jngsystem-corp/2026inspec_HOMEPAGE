@@ -199,6 +199,13 @@ export default function ProcessPage() {
             ))}
           </div>
 
+          <div className="ds mt-10">
+            <p className="ds-body-2">
+              현장 점검은 Inspectir(인스펙티어) 휴대폰 화면에서 기록합니다. 부적합 항목에는 사유를 적고 현장 사진을 함께 첨부할 수 있습니다.
+            </p>
+            <Link href="/solution" className="ds-link">현장 점검 기록 방식 보기 <span aria-hidden="true">›</span></Link>
+          </div>
+
           <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center justify-center">
             <Link
               href="/contact"

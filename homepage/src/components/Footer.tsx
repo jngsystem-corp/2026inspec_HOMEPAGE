@@ -43,6 +43,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-white/70">
               <li><Link href="/" className="hover:text-white transition-colors">HOME</Link></li>
               <li><Link href="/service" className="hover:text-white transition-colors">서비스 소개</Link></li>
+              <li><Link href="/solution" className="hover:text-white transition-colors">점검 시스템</Link></li>
               <li><Link href="/target" className="hover:text-white transition-colors">대상건축물 확인</Link></li>
               <li><Link href="/process" className="hover:text-white transition-colors">점검 절차</Link></li>
               <li><Link href="/law" className="hover:text-white transition-colors">법령 안내</Link></li>

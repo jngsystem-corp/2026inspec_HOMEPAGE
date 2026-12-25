@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import Image from "next/image";
+import { isCurrentPath } from "@/lib/nav";
 
 const navItems = [
   { href: "/", label: "HOME" },
   { href: "/service", label: "서비스 소개" },
+  { href: "/solution", label: "점검 시스템" },
   { href: "/target", label: "대상건축물" },
   { href: "/equipment", label: "점검설비" },
   { href: "/process", label: "점검절차" },
@@ -50,8 +52,9 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                  pathname === item.href
+                aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
+                className={`px-2 xl:px-3 py-2 text-sm whitespace-nowrap font-medium rounded-md transition-colors ${
+                  isCurrentPath(pathname, item.href)
                     ? "text-[var(--color-accent)] bg-[var(--color-accent-light)]"
                     : "text-[var(--color-gray-600)] hover:text-[var(--color-primary)] hover:bg-[var(--color-bg)]"
                 }`}
@@ -93,6 +96,8 @@ export default function Header() {
               onClick={() => setMobileOpen(!mobileOpen)}
               className="lg:hidden p-2 text-[var(--color-gray-600)]"
               aria-label="메뉴"
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -100,17 +105,18 @@ export default function Header() {
         </div>
       </div>
 
-      {/* 모바일 메뉴 */}
+      {/* 모바일 메뉴 — 화면이 낮으면 헤더와 하단 메뉴 사이에서 스크롤된다 */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--color-border)] bg-white">
+        <div id="mobile-menu" className="lg:hidden border-t border-[var(--color-border)] bg-white max-h-[calc(100dvh-7.5rem-env(safe-area-inset-bottom))] overflow-y-auto">
           <div className="container-main py-3 flex flex-col gap-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
+                aria-current={isCurrentPath(pathname, item.href) ? "page" : undefined}
                 className={`px-4 py-2.5 text-sm font-medium rounded-md ${
-                  pathname === item.href
+                  isCurrentPath(pathname, item.href)
                     ? "text-[var(--color-accent)] bg-[var(--color-accent-light)]"
                     : "text-[var(--color-gray-600)]"
                 }`}

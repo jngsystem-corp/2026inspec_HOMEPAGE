@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Wrench, Building2, Cpu, ClipboardList, Scale } from "lucide-react";
+import { isCurrentPath } from "@/lib/nav";
 
 const bottomNavItems = [
   { href: "/service",   label: "서비스",    icon: Wrench },
@@ -23,12 +24,13 @@ export default function MobileBottomNav() {
     >
       <div className="flex items-stretch">
         {bottomNavItems.map(({ href, label, icon: Icon }) => {
-          const isActive = pathname === href;
+          const isActive = isCurrentPath(pathname, href);
 
           return (
             <Link
               key={href}
               href={href}
+              aria-current={isActive ? "page" : undefined}
               className={`flex-1 flex flex-col items-center justify-center py-2 gap-0.5 transition-colors ${
                 isActive
                   ? "text-[var(--color-accent)] bg-[var(--color-accent-light)]"

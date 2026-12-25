@@ -4,13 +4,13 @@ import {
   ShieldCheck, ClipboardList, UserCheck,
   AlertTriangle, CheckCircle2, ArrowRight,
   Building2, Award, Server, Network,
-  Monitor, Shield, Wrench, BarChart3, Clock, ChevronRight
+  Monitor, Shield, Wrench, BarChart3, Clock, ChevronRight,
+  ClipboardPlus, FileText, Smartphone
 } from "lucide-react";
 import Image from "next/image";
 import PageLayout from "@/components/PageLayout";
-import Countdown from "@/components/Countdown";
+import DemoShot from "@/components/DemoShot";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import HeroDiagnosis from "@/components/HeroDiagnosis";
 
 export const metadata: Metadata = {
   title: "제이앤지시스템 JNGSYSTEM | 정보통신설비 성능점검 & 유지보수 관리 전문",
@@ -165,6 +165,32 @@ const homeFaqSchema = {
   })),
 };
 
+// 머리 구간의 요점 3가지
+const heroPoints = [
+  { icon: ClipboardPlus, title: "설비는 한 번 등록", desc: "다음 점검 때 같은 목록이 이어집니다" },
+  { icon: Smartphone, title: "휴대폰으로 현장 점검", desc: "부적합은 사유와 사진을 함께 남깁니다" },
+  { icon: FileText, title: "보고서 한 권으로 정리", desc: "점검표와 결과 보고서를 작성합니다" },
+];
+
+// 점검 솔루션 소개 3단계 — 시연용 자료로 찍은 실제 화면
+const solutionSteps = [
+  {
+    title: "대상 장비 등록",
+    desc: "장비별 규격·수량·설치 위치·설치연도를 적습니다.",
+    shot: { name: "flow-1-register", width: 760, height: 812, alt: "시연타워의 영상정보처리기기 장비 4줄과 점검 대상 설비 목록이 등록된 화면" },
+  },
+  {
+    title: "휴대폰 현장 점검",
+    desc: "항목마다 판정하고 부적합은 사유와 사진을 남깁니다.",
+    shot: { name: "flow-2-phone", width: 760, height: 813, alt: "휴대폰 화면에서 녹화 영상 재생 및 품질 확인 항목을 부적합으로 고르고 사유와 사진을 남긴 모습" },
+  },
+  {
+    title: "점검표·보고서 정리",
+    desc: "판정·사유·사진을 점검표와 보고서 한 권으로 묶습니다.",
+    shot: { name: "flow-3-report", width: 760, height: 812, alt: "영상정보처리기기 성능점검표와 점검결과 내역서 두 장" },
+  },
+];
+
 // 서비스 3가지
 const services = [
   {
@@ -270,42 +296,45 @@ export default function HomePage() {
         <div className="absolute inset-0" style={{
           background: "linear-gradient(to right, rgba(4,13,28,0.85) 0%, rgba(4,13,28,0.75) 45%, rgba(4,13,28,0.55) 70%, rgba(4,13,28,0.40) 100%)"
         }} />
-        <div className="relative z-10 container-main py-10 sm:py-20">
-          <div className="inline-flex items-center gap-2 bg-[var(--color-warning)] text-white text-xs sm:text-sm font-bold px-3 sm:px-4 py-1.5 rounded-full mb-6">
-            <AlertTriangle size={14} className="shrink-0" />
-            연면적 1만~3만㎡ 의무 적용 중 — 첫 관리점검 기한 2027.1.18
-          </div>
+        <div className="ds ds-dark relative z-10 container-main pt-8 pb-10 md:py-20">
+          <div className="max-w-[880px]">
+            {/* 폰에서는 기한 줄 옆·아래를 비워 배경 사진이 보이게 한다 */}
+            <div className="ds-deadline inline-block max-md:max-w-[12em]">
+              연면적 1만~3만㎡ 의무 적용 중 — 첫 관리점검 기한 2027.1.18
+            </div>
 
-          <h1 className="text-white text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4">
-            정보통신설비 성능점검·유지보수,<br />
-            <span style={{ color: "#60B0FF" }}>IT 전문가가 직접 수행합니다</span>
-          </h1>
-          <p className="text-white/80 text-base sm:text-lg mb-3 max-w-2xl leading-relaxed">
-            정보통신공사업법 제37조의2~4에 따라 연면적 5천㎡ 이상 건축물은 반드시 성능점검 및 유지보수 관리를 이행해야 합니다.
-          </p>
-          <p className="text-white/70 text-sm mb-6 max-w-xl leading-relaxed">
-            저희는 22년간 기업 IT 시스템(서버·네트워크·보안·PC)의 성능·장애·운영을 유지보수해 온 경험을 바탕으로
-            정보통신설비 성능점검에서도 구조적 진단 역량을 제공합니다.
-          </p>
-
-          {/* ── 1초 진단 툴 ── */}
-          <HeroDiagnosis />
-
-          <div className="mb-8">
-            <p className="text-white/50 text-sm mb-3">연면적 1만~3만㎡ 첫 유지보수·관리 점검 기한(2027.1.18)까지 남은 시간</p>
-            <Countdown />
-            <p className="mt-3 text-xs font-bold" style={{ color: "#FF9B6B" }}>
-              ⚠ 미이행 시 최대 300만원 과태료 — 위반 항목 중복 시 합산 부과
+            <h1 className="ds-display-1 mt-20 md:mt-5">
+              정보통신설비 관리 및 성능점검을 <br className="max-md:hidden" />
+              정보통신 점검 솔루션(Inspectir)을 통해 <br className="max-md:hidden" />
+              <span className="text-brand-110 max-md:block">IT 전문가가 관리해 드립니다</span>
+            </h1>
+            <p className="ds-body-1 mt-4 max-w-[38em]">
+              정보통신공사업법 제37조의2~4에 따른 성능점검·유지보수를 대행합니다. 설비 등록부터 현장 점검, 보고서까지 당사 담당자가 한 흐름으로 관리합니다.
             </p>
-          </div>
 
-          <div className="flex flex-wrap gap-3">
-            <Link href="/contact" className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-accent)] text-white font-bold rounded-xl hover:bg-blue-500 transition-colors">
-              무료 상담 신청 <ArrowRight size={16} />
-            </Link>
-            <Link href="/target" className="inline-flex items-center gap-2 px-6 py-3 text-white font-bold rounded-xl border border-white/30 hover:bg-white/10 transition-colors">
-              대상건축물 상세 안내
-            </Link>
+            <div className="mt-5 md:mt-7 flex flex-wrap gap-2 md:gap-3">
+              <Link href="/contact" className="ds-btn ds-btn-1 max-md:flex-1 max-md:px-2 whitespace-nowrap">무료 상담 신청</Link>
+              <Link href="/target" className="ds-btn ds-btn-2 max-md:flex-1 max-md:px-2 whitespace-nowrap">대상건축물 상세 안내</Link>
+            </div>
+
+            <ul className="mt-7 md:mt-10 pt-5 md:pt-6 border-t border-stroke-inverse grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6">
+              {heroPoints.map(({ icon: Icon, title, desc }) => (
+                <li key={title} className="grid grid-cols-[24px_minmax(0,1fr)] gap-3">
+                  <Icon size={24} className="mt-0.5 text-brand-110" />
+                  <div>
+                    <p className="font-bold text-white">{title}</p>
+                    <p className="ds-support-1">{desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6">
+              <p className="font-semibold text-white">
+                점검·유지보수 계약 고객의 설비는 당사가 자체 개발한 Inspectir(인스펙티어)로 별도 시스템 이용료 없이 관리합니다.
+              </p>
+              <p className="ds-support-1">점검 대행료와 제공 서류·전달 방식은 계약 조건에 따릅니다.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -370,6 +399,40 @@ export default function HomePage() {
                 </span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 정보통신 점검 솔루션 소개 ── */}
+      <section className="ds section-padding bg-bg-2 border-b border-stroke-2">
+        <div className="container-main grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] gap-8 lg:gap-12 items-center">
+          <div>
+            <h2 className="ds-title-1">정보통신 점검 솔루션 소개</h2>
+            <p className="ds-title-3 mt-4">한 번 등록한 설비에 다음 점검 기록도 이어집니다</p>
+            <p className="ds-body-2 mt-4">
+              당사 점검 담당자가 Inspectir(인스펙티어)로 설비를 등록하고, 이후 점검 결과를 같은 설비 이력에 이어서 관리합니다.
+              이 설비별 이력 관리는 점검·유지보수 계약에 포함되며 별도 시스템 이용료가 없습니다.
+            </p>
+            <p className="ds-cond">
+              당사 정보통신설비 점검·유지보수 계약 고객에게 적용됩니다. 점검 대행료와 제공 서류·전달 방식은 계약 조건에 따릅니다.
+            </p>
+            <Link href="/solution" className="ds-link mt-3">점검 기록과 보고서 견본 보기 <span aria-hidden="true">›</span></Link>
+          </div>
+          <div>
+            <ol className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-5">
+              {solutionSteps.map(({ title, desc, shot }, index) => (
+                <li key={title}>
+                  <DemoShot {...shot} />
+                  <h3 className="ds-title-3 mt-4"><span className="inline-block min-w-4 text-link">{index + 1}</span>{" "}{title}</h3>
+                  <p className="ds-body-2 mt-1">{desc}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="ds-tags">
+              <span className="ds-tag">시연용 자료</span>{" "}
+              <span className="ds-tag">인스펙티어 실제 화면</span>{" "}
+              <span className="ds-support-1">건물·이름·주소·제조사는 모두 가상입니다.</span>
+            </p>
           </div>
         </div>
       </section>

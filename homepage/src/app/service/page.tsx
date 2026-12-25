@@ -254,6 +254,12 @@ export default function ServicePage() {
               </div>
             ))}
           </div>
+          <div className="ds mt-10">
+            <p className="ds-body-2">
+              점검 기록을 바탕으로 점검표와 결과 보고서를 작성합니다. 제공 서류와 전달 방법은 계약 범위에 따라 안내해 드립니다.
+            </p>
+            <Link href="/solution" className="ds-link">점검 기록과 보고서 견본 보기 <span aria-hidden="true">›</span></Link>
+          </div>
         </div>
       </section>
 
