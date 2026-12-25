@@ -55,7 +55,7 @@ const documents = [
   { name: "유지보수·관리 점검표", kind: "유지보수·관리 점검(반기별)", content: "설비별 외관·기능·안전 항목의 판정" },
   { name: "성능점검표", kind: "성능점검(연 1회)", content: "설비별 성능 항목의 판정과 부적합 내역" },
   { name: "성능개선 계획", kind: "성능점검", content: "부적합 항목을 모은 개선 계획" },
-  { name: "점검 결과 보고서", kind: "점검 종류별", content: "표지·목차와 위 서류를 묶은 한 권" },
+  { name: "점검 결과 보고서", kind: "점검 종류별", content: "표지·목차와 해당 점검 종류의 서류를 묶은 한 권" },
 ];
 
 const equipment = [
@@ -74,10 +74,10 @@ const defectRecords = [
 ];
 
 const phoneSteps = [
-  { title: "장비 선택", desc: "등록해 둔 장비가 점검 목록으로 나옵니다.", alt: "시연타워 2026 성능점검의 장비 7종 목록 — 모두 대기 상태" },
+  { title: "장비 선택", desc: "등록해 둔 장비가 점검 목록으로 나옵니다.", alt: "시연타워 2026 성능점검의 점검 대상 설비 7종 목록 — 모두 대기 상태" },
   { title: "항목 판정", desc: "적합·부적합·해당없음 가운데 고릅니다.", alt: "영상정보처리기기 시스템의 점검 항목 목록과 적합·부적합·해당없음 버튼" },
   { title: "사유와 사진", desc: "부적합은 사유를 적고 사진을 첨부합니다.", alt: "녹화 영상 재생 및 품질 확인 항목의 부적합 판정, 사유 글과 사진 1장" },
-  { title: "장비별 완료", desc: "부적합 건수가 장비 옆에 표시됩니다.", alt: "장비 7종이 모두 완료되고 영상정보처리기기 시스템에 부적합 1이 표시된 목록" },
+  { title: "장비별 완료", desc: "부적합 건수가 장비 옆에 표시됩니다.", alt: "점검 대상 설비 7종이 모두 완료되고 영상정보처리기기 시스템에 부적합 1이 표시된 목록" },
   { title: "진행현황", desc: "남은 항목이 있는지 확인합니다.", alt: "전체 진행률 100퍼센트, 65개 항목 가운데 65개 판정, 부적합 1건이 표시된 화면" },
 ];
 
@@ -130,7 +130,7 @@ export default function SolutionPage() {
         <div className="container-main">
           <h2 className="ds-title-1">설비 등록부터 보고서까지 한 흐름</h2>
           <p className="ds-body-1 ds-read mt-3">
-            가상 건물 「시연타워」에 장비 7종을 등록하고, 2026년 성능점검 65개 항목을 휴대폰 화면에서 입력한 결과입니다.
+            가상 건물 「시연타워」에 점검 대상 설비 7종을 등록하고, 2026년 성능점검 65개 항목을 휴대폰 화면에서 입력한 결과입니다.
           </p>
           <ol className="mt-6 md:mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
             <li>
@@ -139,7 +139,7 @@ export default function SolutionPage() {
               <p className="ds-body-2 mt-1">건물과 점검 대상 설비를 고르고, 장비별 규격·수량·설치 위치·설치연도를 적습니다.</p>
             </li>
             <li>
-              <DemoShot name="flow-2-field" width={760} height={811} alt="등록한 장비 7종이 점검 목록에 뜬 휴대폰 화면과, 한 항목을 부적합으로 판정하고 사유와 사진을 남긴 휴대폰 화면" />
+              <DemoShot name="flow-2-field" width={760} height={811} alt="등록한 점검 대상 설비 7종이 점검 목록에 뜬 휴대폰 화면과, 한 항목을 부적합으로 판정하고 사유와 사진을 남긴 휴대폰 화면" />
               <h3 className="ds-title-3 mt-4"><span className="inline-block min-w-4 text-link">2</span>{" "}휴대폰 현장 점검</h3>
               <p className="ds-body-2 mt-1">등록한 장비가 점검 목록에 그대로 뜹니다. 적합·부적합·해당없음 가운데 고르고, 부적합 항목에는 사유와 사진을 남깁니다.</p>
             </li>
@@ -216,13 +216,13 @@ export default function SolutionPage() {
                 </li>
                 <li>
                   <p className="ds-eyebrow">2027년 성능점검</p>
-                  <p className="ds-title-3">같은 장비 7종이 점검 목록에 다시 나옵니다</p>
+                  <p className="ds-title-3">같은 점검 대상 설비 7종이 점검 목록에 다시 나옵니다</p>
                   <p className="ds-body-2 mt-1">당사 담당자가 「점검 시작」을 누르면 새 회차가 열립니다. 판정과 사진은 새로 기록합니다.</p>
                 </li>
               </ol>
             </div>
             <figure>
-              <DemoShot name="once-2027" width={1382} height={912} alt="왼쪽은 설비현황이 완료된 상태에서 2027년 점검 시작을 안내하는 시연타워 건물 화면, 오른쪽은 2026년에 등록한 장비 7종이 2027년 성능점검 목록에 뜬 휴대폰 화면" />
+              <DemoShot name="once-2027" width={1382} height={912} alt="왼쪽은 설비현황이 완료된 상태에서 2027년 점검 시작을 안내하는 시연타워 건물 화면, 오른쪽은 2026년에 등록한 점검 대상 설비 7종이 2027년 성능점검 목록에 뜬 휴대폰 화면" />
               <figcaption className="ds-tags"><Tags items={["시연용 자료", "내부 점검 화면"]} /></figcaption>
             </figure>
           </div>
