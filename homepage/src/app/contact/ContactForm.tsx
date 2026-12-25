@@ -175,6 +175,25 @@ function getInquiryAttribution(sourcePage: string): InquiryAttribution {
   };
 }
 
+/* 설비 미선택 = 설비 0개가 아니라 「현황 미확인」 → 담당자가 상담 때 확인할 사항을 함께 보낸다 */
+function getEquipmentEmailFields(equipment: string[]): Record<string, string> {
+  if (equipment.length === 0) {
+    return {
+      "점검 대상 설비": "설비 현황 미확인",
+      "담당자 확인 필요": "예",
+      "상담 시 확인할 사항":
+        "① 건축물대장 및 실제 점검 대상 연면적 " +
+        "② 기존 설비 목록 또는 점검표 유무 " +
+        "③ 관리자 선임 여부 및 희망 서비스 시작일 " +
+        "④ 자료가 없다면 현장 실사 필요 여부",
+    };
+  }
+  return {
+    "점검 대상 설비": equipment.join(", "),
+    "선택 설비 수": `${equipment.length}개`,
+  };
+}
+
 function getInquiryEmailAttribution() {
   const { sourcePage, landingPage, referrer, firstVisitAt, utm } = getInquiryAttribution("/contact");
   const utmValues = Object.entries(utm)
@@ -192,7 +211,6 @@ function getInquiryEmailAttribution() {
 }
 
 async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
-  const selectedEquipment = form.equipment.length > 0 ? form.equipment.join(", ") : "미선택";
   const areaLabel = form.buildingArea
     ? `${form.buildingArea}㎡ (${getAreaInfo(form.buildingArea)?.range ?? "확인 필요"})`
     : "미입력";
@@ -208,8 +226,7 @@ async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
     "건물 소재지": form.buildingAddress,
     "건물 연면적": areaLabel,
     "요청 업무 범위": form.serviceScope.length > 0 ? form.serviceScope.join(", ") : "미선택",
-    "점검 대상 설비": selectedEquipment,
-    "선택 설비 수": `${form.equipment.length}개`,
+    ...getEquipmentEmailFields(form.equipment),
     "문의 내용": form.message || "없음",
     ...getInquiryEmailAttribution(),
   };
@@ -804,6 +821,17 @@ function DetailContactForm() {
           )}
         </div>
 
+        <p
+          className="mb-3 rounded-lg px-4 py-3 text-sm font-semibold leading-relaxed break-keep"
+          style={{
+            background: "var(--color-accent-light)",
+            color: "var(--color-primary)",
+            borderLeft: "3px solid var(--color-accent)",
+          }}
+        >
+          설비 종류를 모르셔도 견적 신청이 가능합니다. 담당자가 확인 후 안내드립니다.
+        </p>
+
         <div className="space-y-4 border border-[var(--color-border)] rounded-xl p-4">
           {EQUIPMENT_GROUPS.map((group) => {
             const allChecked  = group.items.every((item) => form.equipment.includes(item));
@@ -898,12 +926,6 @@ function DetailContactForm() {
             );
           })}
         </div>
-
-        {form.equipment.length === 0 && (
-          <p className="mt-1.5 text-xs" style={{ color: "var(--color-gray-600)" }}>
-            설비를 선택하지 않으셔도 신청 가능합니다. 담당자가 확인 후 안내드립니다.
-          </p>
-        )}
       </div>
 
       {/* 문의 내용 */}
