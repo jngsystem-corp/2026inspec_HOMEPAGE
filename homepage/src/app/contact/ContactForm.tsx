@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 import { Send, CheckCircle2, Search, MessageSquare, FileText, HelpCircle } from "lucide-react";
 import { EQUIPMENT_DETAILS } from "@/data/equipment-details";
 import Script from "next/script";
@@ -210,19 +211,26 @@ function getInquiryEmailAttribution() {
   };
 }
 
+/* BaroOS 전달용 봇 확인(공개 키) */
+const BOT_CHECK_SITEKEY: string = "";
+
 /* BaroOS 접수함에도 남긴다 — 메일 발송과 별개이고, 실패해도 방문자 화면에는 영향이 없다 */
 function sendToBaro(
   formKind: "consultation" | "quote_direct",
   contact: { name: string; phone: string; email: string; company: string },
   details: Record<string, string>,
+  botCheck: TurnstileInstance | null,
 ) {
   try {
+    const botCheckToken = botCheck?.getResponse();
+    botCheck?.reset(); // 메일 발송이 실패해 다시 제출할 때 쓸 새 토큰
     const { landingPage, referrer, firstVisitAt, utm } = getInquiryAttribution("/contact");
     void fetch("/api/baro-inquiry", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         formKind,
+        botCheckToken,
         ...contact,
         message: Object.entries(details).map(([label, value]) => `${label}: ${value}`).join("\n"),
         tracking: {
@@ -243,7 +251,7 @@ function sendToBaro(
   }
 }
 
-async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
+async function sendDetailFormEmail(form: DetailForm, botCheck: TurnstileInstance | null): Promise<boolean> {
   const areaLabel = form.buildingArea
     ? `${form.buildingArea}㎡ (${getAreaInfo(form.buildingArea)?.range ?? "확인 필요"})`
     : "미입력";
@@ -258,6 +266,7 @@ async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
       "요청 업무 범위": form.serviceScope.length > 0 ? form.serviceScope.join(", ") : "미선택",
       ...getEquipmentEmailFields(form.equipment),
     },
+    botCheck,
   );
 
   const payload = {
@@ -289,7 +298,7 @@ async function sendDetailFormEmail(form: DetailForm): Promise<boolean> {
   }
 }
 
-async function sendBasicFormEmail(form: BasicForm): Promise<boolean> {
+async function sendBasicFormEmail(form: BasicForm, botCheck: TurnstileInstance | null): Promise<boolean> {
   const areaLabel = form.buildingArea
     ? `${form.buildingArea}㎡ (${getAreaInfo(form.buildingArea)?.range ?? "확인 필요"})`
     : "미입력";
@@ -302,6 +311,7 @@ async function sendBasicFormEmail(form: BasicForm): Promise<boolean> {
       "건물 소재지": form.buildingAddress || "미입력",
       "건물 연면적": areaLabel,
     },
+    botCheck,
   );
 
   const payload = {
@@ -393,6 +403,7 @@ type BasicForm = {
 };
 
 function BasicContactForm() {
+  const botCheck = useRef<TurnstileInstance>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading,   setLoading]   = useState(false);
   const [error,     setError]     = useState("");
@@ -417,7 +428,7 @@ function BasicContactForm() {
         return;
       }
 
-      if (await sendBasicFormEmail(form)) {
+      if (await sendBasicFormEmail(form, botCheck.current)) {
         localStorage.setItem(RATE_LIMIT_BASIC, Date.now().toString());
         setSubmitted(true);
       } else {
@@ -566,6 +577,15 @@ function BasicContactForm() {
 
       {error && <p className="text-sm text-red-500 text-center">{error}</p>}
 
+      {BOT_CHECK_SITEKEY && (
+        <Turnstile
+          id="baro-bot-check"
+          ref={botCheck}
+          siteKey={BOT_CHECK_SITEKEY}
+          options={{ action: "baro-inquiry", appearance: "interaction-only", responseField: false, theme: "light", language: "ko" }}
+        />
+      )}
+
       <button
         type="submit" disabled={loading}
         className="w-full flex items-center justify-center gap-2 px-6 py-3.5 text-white font-bold rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
@@ -597,6 +617,7 @@ type DetailForm = {
 };
 
 function DetailContactForm() {
+  const botCheck = useRef<TurnstileInstance>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading,   setLoading]   = useState(false);
   const [error,     setError]     = useState("");
@@ -653,7 +674,7 @@ function DetailContactForm() {
         return;
       }
 
-      if (await sendDetailFormEmail(form)) {
+      if (await sendDetailFormEmail(form, botCheck.current)) {
         localStorage.setItem(RATE_LIMIT_DETAIL, Date.now().toString());
         setSubmitted(true);
       } else {
@@ -999,6 +1020,15 @@ function DetailContactForm() {
       </p>
 
       {error && <p className="text-sm text-red-500 text-center">{error}</p>}
+
+      {BOT_CHECK_SITEKEY && (
+        <Turnstile
+          id="baro-bot-check"
+          ref={botCheck}
+          siteKey={BOT_CHECK_SITEKEY}
+          options={{ action: "baro-inquiry", appearance: "interaction-only", responseField: false, theme: "light", language: "ko" }}
+        />
+      )}
 
       <button
         type="submit" disabled={loading}
